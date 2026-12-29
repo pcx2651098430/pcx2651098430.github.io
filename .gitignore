@@ -1,0 +1,25 @@
+# Internal notes / drafts
+RESUME_STATE.md
+*.draft.md
+*.local.md
+
+# Secrets & env
+.env
+.env.*
+*.pem
+*.key
+
+# Backups & archives
+*.bak
+*.old
+*.tmp
+*.log
+*.tar.gz
+*.zip
+
+# OS / editor artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

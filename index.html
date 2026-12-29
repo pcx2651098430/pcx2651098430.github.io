@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="no-referrer" />
+  <title>牛训诗文集录 · riverword.me</title>
+  <meta name="description" content="《牛训诗文集录》七卷九十四篇，起庚子十月，迄丙午十二月。原著典藏与笺注研读。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+JP:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="read-progress" id="readProgress" aria-hidden="true"></div>
+
+  <!-- 极简顶栏 -->
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <a href="#home" class="brand" aria-label="返回扉页">
+        <span class="seal" aria-hidden="true">训牛</span>
+        <strong class="brand-name">牛训诗文集录</strong>
+      </a>
+
+      <nav class="topnav" aria-label="主导航">
+        <a href="#home" data-nav="home" class="nav-link active">总目</a>
+        <a href="#timeline" data-nav="timeline" class="nav-link">年表</a>
+        <a href="#preface" data-nav="preface" class="nav-link">总序</a>
+        <a href="#fanli" data-nav="fanli" class="nav-link">凡例</a>
+        <a href="#afterword" data-nav="afterword" class="nav-link">后记</a>
+      </nav>
+
+      <div class="top-actions">
+        <div class="lang-switch" id="langSwitch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" data-lang="zh-Hans" title="简体中文">简</button>
+          <button type="button" class="lang-btn" data-lang="zh-Hant" title="繁體中文">繁</button>
+          <button type="button" class="lang-btn" data-lang="ja" title="日本語">日</button>
+          <button type="button" class="lang-btn" data-lang="en" title="English">EN</button>
+        </div>
+        <span class="act-sep" aria-hidden="true">·</span>
+        <button type="button" class="text-btn" id="randomTopBtn" title="随机展卷 (R)">偶遇</button>
+        <span class="act-sep" aria-hidden="true">·</span>
+        <button type="button" class="text-btn" id="searchToggle" title="检索全集 (/)">检索</button>
+        <span class="act-sep" aria-hidden="true">·</span>
+        <button type="button" class="text-btn" id="themeToggle" title="切换纸色（宣 / 松 / 夜）">
+          <span id="themeIcon">宣纸</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main" id="appMain">
+    <!-- 首页：非对称书衣扉页 + 线装总目 -->
+    <section id="view-home" class="view active">
+      <div class="cover">
+        <div class="cover-inner">
+          <!-- 左：书衣标题与六年行迹 -->
+          <div class="cover-left">
+            <p class="cover-kicker">庚子十月 — 丙午十二月　·　二〇二〇至二〇二六</p>
+            <h1 class="cover-title">牛训<br />诗文集录</h1>
+            <p class="cover-meta">七卷 · 九十四篇　｜　原著典藏 · 笺注研读</p>
+
+            <div class="cover-actions">
+              <a href="#work/1" class="ink-btn ink-btn-solid">展卷首篇</a>
+              <button type="button" class="ink-btn" id="randomHeroBtn">随机偶遇</button>
+              <a href="#timeline" class="ink-link">循年而读 →</a>
+            </div>
+
+            <div class="cover-stages" aria-label="六年四境">
+              <button type="button" class="stage-item" data-stage-year="2020">
+                <span class="stage-yr">2020</span>
+                <span class="stage-name">冷眼</span>
+                <small>豫 · 十五岁</small>
+              </button>
+              <button type="button" class="stage-item" data-stage-year="2023">
+                <span class="stage-yr">2023</span>
+                <span class="stage-name">孤仙</span>
+                <small>京 · 十八岁</small>
+              </button>
+              <button type="button" class="stage-item" data-stage-year="2024">
+                <span class="stage-yr">2024</span>
+                <span class="stage-name">自讼</span>
+                <small>豫 · 十九岁</small>
+              </button>
+              <button type="button" class="stage-item" data-stage-year="2026">
+                <span class="stage-yr">2026</span>
+                <span class="stage-name">观人</span>
+                <small>蜀 · 二十一岁</small>
+              </button>
+            </div>
+          </div>
+
+          <!-- 右：竖排乌丝栏题签（自动从全集 94 篇随机轮换） -->
+          <div class="cover-slip-wrap">
+            <a href="#work/76" class="cover-slip" id="coverSlip" title="点击展读此篇">
+              <div class="slip-inner" id="slipInner">
+                <div class="slip-text" id="heroQuote">苍山久负雪，白松正当时。</div>
+                <div class="slip-src" id="heroQuoteSrc">卷五 · 联句松雪</div>
+                <span class="slip-seal" aria-hidden="true">训牛</span>
+              </div>
+            </a>
+            <button type="button" class="slip-refresh" id="slipRefreshBtn" title="换一签">换一签 ↻</button>
+          </div>
+        </div>
+
+        <!-- 极简远山墨线剪影 -->
+        <svg class="cover-mountains" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0,120 L0,88 C160,52 290,74 440,62 C610,48 760,18 930,50 C1090,80 1240,38 1440,68 L1440,120 Z" fill="currentColor" opacity="0.045"/>
+          <path d="M0,120 L0,100 C210,72 380,96 560,82 C760,66 940,88 1140,62 C1280,44 1370,78 1440,86 L1440,120 Z" fill="currentColor" opacity="0.065"/>
+        </svg>
+      </div>
+
+      <!-- 线装总目 -->
+      <div class="container ledger-wrap" id="tocSection">
+        <div class="ledger-toolbar">
+          <div class="ledger-search">
+            <input type="search" id="searchInput" placeholder="检索篇名、正文、题解、体裁或年月（按 / 聚焦）…" autocomplete="off" />
+            <button type="button" class="text-btn" id="searchClear" hidden>清空</button>
+          </div>
+          <div class="result-meta" id="resultMeta">七卷 · 九十四篇</div>
+        </div>
+
+        <div class="vol-tabs" id="volTabs" role="tablist" aria-label="按卷筛选"></div>
+        <div id="catalogContainer" class="ledger-list"></div>
+      </div>
+    </section>
+
+    <!-- 年表 -->
+    <section id="view-timeline" class="view">
+      <div class="container timeline-container">
+        <header class="page-head">
+          <p class="page-kicker">循年编次 · 二〇二〇 — 二〇二六</p>
+          <h1 class="page-title">六年系年总表</h1>
+          <p class="page-desc">原集依意手订，不以年序。此页依纪日重排，沿豫、京、蜀三地行迹重读一遍。</p>
+        </header>
+        <div class="timeline-years" id="timelineYearNav"></div>
+        <div id="timelineContainer"></div>
+      </div>
+    </section>
+
+    <!-- 阅读页：双边乌丝栏书叶 -->
+    <section id="view-reader" class="view">
+      <div class="reader-shell">
+        <div class="reader-bar">
+          <div class="reader-crumb">
+            <a href="#home" class="crumb-link">← 总目</a>
+            <span class="crumb-sep">/</span>
+            <span id="readerVolCrumb" class="crumb-vol"></span>
+          </div>
+
+          <div class="reader-controls">
+            <div class="segmented" role="group" aria-label="阅读模式">
+              <button type="button" class="seg-btn active" data-mode="orig" id="modeOrigBtn">原著</button>
+              <button type="button" class="seg-btn" data-mode="annot" id="modeAnnotBtn">笺注</button>
+            </div>
+            <button type="button" class="ctrl-btn" id="dirToggle" title="切换横排 / 竖排 (V)">竖排</button>
+            <button type="button" class="ctrl-btn" id="origRefToggle" title="对照中文底本原文" hidden>原文</button>
+            <button type="button" class="ctrl-btn" id="favToggle" title="珍藏此篇">☆ 藏</button>
+            <button type="button" class="ctrl-btn" id="cardOpenBtn" title="生成宣纸书签卡">诗笺</button>
+            <div class="font-ctrl" role="group" aria-label="字号调整">
+              <button type="button" class="ctrl-btn" id="fontDownBtn" title="缩小字号">−</button>
+              <button type="button" class="ctrl-btn" id="fontUpBtn" title="放大字号">＋</button>
+            </div>
+          </div>
+        </div>
+
+        <article class="leaf" id="readerPaper">
+          <!-- 宣纸淡墨卷号水印 -->
+          <div class="leaf-watermark" id="leafWatermark" aria-hidden="true"></div>
+
+          <!-- 版心侧栏与鱼尾记号（桌面端） -->
+          <div class="leaf-margin" aria-hidden="true">
+            <span class="fishtail">◢</span>
+            <span id="leafMarginVol"></span>
+            <span class="margin-dot">·</span>
+            <span id="leafMarginTitle"></span>
+            <span class="fishtail">◥</span>
+          </div>
+
+          <!-- 四角刻本界栏角饰 -->
+          <span class="corner corner-tl" aria-hidden="true"></span>
+          <span class="corner corner-tr" aria-hidden="true"></span>
+          <span class="corner corner-bl" aria-hidden="true"></span>
+          <span class="corner corner-br" aria-hidden="true"></span>
+
+          <header class="work-head">
+            <div class="work-eyebrow">
+              <span id="readerVolTag"></span>
+              <span class="eyebrow-dot">·</span>
+              <span id="readerGenreTag"></span>
+              <span class="badge-appendix" id="readerAppendixTag" hidden>补遗</span>
+            </div>
+            <h1 class="work-title" id="readerTitle"></h1>
+            <div class="title-cinnabar-rule" aria-hidden="true"></div>
+            <p class="work-meta" id="readerDateInfo"></p>
+            <p class="work-orignote" id="readerOrigNote"></p>
+          </header>
+
+          <!-- 题解（仅笺注模式） -->
+          <aside class="annot-intro" id="readerIntroBlock" hidden>
+            <div class="intro-tag" aria-hidden="true">题解</div>
+            <div class="block-body" id="readerIntro"></div>
+          </aside>
+
+          <!-- 原文画幅 -->
+          <div class="work-canvas">
+            <div class="work-body-wrap" id="workBodyWrap">
+              <div class="work-body" id="readerBody"></div>
+            </div>
+            <!-- 对照中文底本原文（仅日/英模式下可展开） -->
+            <aside class="orig-ref-box" id="origRefBox" hidden>
+              <div class="orig-ref-label" id="origRefLabel">中文底本原文</div>
+              <div class="orig-ref-body" id="origRefBody"></div>
+            </aside>
+            <!-- 落款朱印（短诗/竖排尤显神韵） -->
+            <div class="work-colophon" id="workColophon" aria-hidden="true">
+              <span class="colophon-seal">训牛</span>
+            </div>
+          </div>
+
+          <!-- 笺注层 -->
+          <div class="annot-layers" id="annotLayers" hidden>
+            <div class="annot-divider"><span>笺注研读</span></div>
+
+            <section class="annot-block" id="transBlock">
+              <h2 class="block-title">白话疏通</h2>
+              <div class="gloss-list" id="readerTrans"></div>
+            </section>
+
+            <section class="annot-block" id="apprBlock">
+              <h2 class="block-title">本事与赏析</h2>
+              <div class="block-body appr-overview" id="readerApprOverview"></div>
+              <div class="appr-grid" id="readerApprGrid"></div>
+            </section>
+
+            <section class="annot-block annot-collation" id="colBlock">
+              <h2 class="block-title">校记</h2>
+              <div class="block-body" id="readerCollation"></div>
+            </section>
+          </div>
+
+          <footer class="work-end-mark" aria-hidden="true">
+            <span class="end-line"></span>
+            <span class="end-seal">◆</span>
+            <span class="end-line"></span>
+          </footer>
+        </article>
+
+        <nav class="pager" aria-label="上下篇导航">
+          <a href="#" class="pager-link prev" id="prevWorkLink">
+            <small>← 上一篇</small>
+            <span id="prevWorkTitle">—</span>
+          </a>
+          <div class="pager-mid">
+            <a href="#home" class="pager-center">总目</a>
+            <span class="act-sep">·</span>
+            <button type="button" class="pager-center" id="randomReaderBtn">偶遇</button>
+          </div>
+          <a href="#" class="pager-link next" id="nextWorkLink">
+            <small>下一篇 →</small>
+            <span id="nextWorkTitle">—</span>
+          </a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- 文献页 -->
+    <section id="view-doc" class="view">
+      <div class="reader-shell doc-shell">
+        <div class="reader-bar">
+          <div class="reader-crumb">
+            <a href="#home" class="crumb-link">← 总目</a>
+            <span class="crumb-sep">/</span>
+            <span id="docCrumb" class="crumb-vol"></span>
+          </div>
+          <div class="reader-controls" id="docEditionSwitch" hidden>
+            <div class="segmented" role="group" aria-label="版本切换">
+              <button type="button" class="seg-btn active" data-doc-ver="annot">修订定本</button>
+              <button type="button" class="seg-btn" data-doc-ver="orig">原著初版</button>
+            </div>
+          </div>
+        </div>
+
+        <article class="leaf doc-leaf">
+          <header class="work-head">
+            <p class="work-meta" id="docSubtitle"></p>
+            <h1 class="work-title" id="docTitle"></h1>
+          </header>
+          <div class="doc-body" id="docBody"></div>
+          <footer class="work-end-mark" aria-hidden="true">
+            <span class="end-line"></span>
+            <span class="end-seal">◆</span>
+            <span class="end-line"></span>
+          </footer>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- 诗笺弹窗 -->
+  <div class="modal-backdrop" id="cardModal" hidden role="dialog" aria-modal="true" aria-label="宣纸诗笺">
+    <div class="modal-box">
+      <div class="modal-head">
+        <strong>宣纸诗笺</strong>
+        <button type="button" class="ctrl-btn" id="cardCloseBtn" aria-label="关闭">关闭</button>
+      </div>
+      <div class="card-preview-wrap">
+        <canvas id="poemCardCanvas" width="720" height="960"></canvas>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="ink-btn ink-btn-solid" id="cardDownloadBtn">保存图片</button>
+        <button type="button" class="ink-btn" id="cardCopyBtn">复制全文</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden role="status" aria-live="polite"></div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-quote">静水流深</p>
+      <p class="footer-meta">《牛训诗文集录》 · 七卷九十四篇 · 起庚子十月 迄丙午十二月</p>
+      <p class="footer-meta">牛训 著　｜　逊志书屋 编校笺注　｜　riverword.me</p>
+      <p class="footer-keys"><code>/</code> 检索　<code>R</code> 偶遇　<code>M</code> 原著/笺注　<code>V</code> 横/竖　<code>←/→</code> 翻篇</p>
+    </div>
+  </footer>
+
+  <script src="data/i18n.js"></script>
+  <script src="data/meta.js"></script>
+  <script src="data/works.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
