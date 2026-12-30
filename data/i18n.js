@@ -1,7 +1,7 @@
 window.UI_I18N = {
   'zh-Hans': {
     htmlLang: 'zh-CN',
-    siteTitle: '牛训诗文集录 · riverword.me',
+    siteTitle: '牛训诗文集录',
     siteDesc: '《牛训诗文集录》（牛训，别署言川、言川子）七卷九十四篇，起庚子十月，迄丙午十二月。原著典藏与笺注研读。',
     brandName: '牛训诗文集录',
     sealText: '训牛',
@@ -126,7 +126,7 @@ window.UI_I18N = {
 
   'zh-Hant': {
     htmlLang: 'zh-TW',
-    siteTitle: '牛訓詩文集錄 · riverword.me',
+    siteTitle: '牛訓詩文集錄',
     siteDesc: '《牛訓詩文集錄》七卷九十四篇，起庚子十月，迄丙午十二月。原著典藏與箋注研讀。',
     brandName: '牛訓詩文集錄',
     sealText: '訓牛',
@@ -251,7 +251,7 @@ window.UI_I18N = {
 
   'ja': {
     htmlLang: 'ja',
-    siteTitle: '牛訓詩文集録 · riverword.me',
+    siteTitle: '牛訓詩文集録',
     siteDesc: '『牛訓詩文集録』七巻九十四篇。庚子十月より丙午十二月に至る原著典蔵と箋注研読。',
     brandName: '牛訓詩文集録',
     sealText: '訓牛',
@@ -376,7 +376,7 @@ window.UI_I18N = {
 
   'en': {
     htmlLang: 'en',
-    siteTitle: 'Collected Poems and Prose of Xun Niu (牛训) · riverword.me',
+    siteTitle: 'Collected Poems and Prose of Xun Niu (牛训)',
     siteDesc: 'Seven volumes, ninety-four pieces written between 2020 and 2026. Original texts with literary annotations and critical commentary.',
     brandName: 'Niu Xun',
     sealText: '訓牛',
