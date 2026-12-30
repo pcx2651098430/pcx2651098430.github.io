@@ -2,7 +2,7 @@ window.UI_I18N = {
   'zh-Hans': {
     htmlLang: 'zh-CN',
     siteTitle: '牛训诗文集录 · riverword.me',
-    siteDesc: '《牛训诗文集录》七卷九十四篇，起庚子十月，迄丙午十二月。原著典藏与笺注研读。',
+    siteDesc: '《牛训诗文集录》（牛训，别署言川、言川子）七卷九十四篇，起庚子十月，迄丙午十二月。原著典藏与笺注研读。',
     brandName: '牛训诗文集录',
     sealText: '训牛',
     navHome: '总目',
