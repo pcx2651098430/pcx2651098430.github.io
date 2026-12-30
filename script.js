@@ -328,6 +328,10 @@
     const tr = t();
     document.documentElement.lang = tr.htmlLang;
     document.querySelector('meta[name="description"]')?.setAttribute('content', tr.siteDesc);
+    const canonicalHref = state.lang === 'zh-Hans'
+      ? 'https://riverword.me/'
+      : `https://riverword.me/?lang=${encodeURIComponent(state.lang)}`;
+    document.getElementById('canonicalLink')?.setAttribute('href', canonicalHref);
 
     document.querySelectorAll('#langSwitch .lang-btn').forEach((b) => {
       b.classList.toggle('active', b.dataset.lang === state.lang);

@@ -376,7 +376,7 @@ window.UI_I18N = {
 
   'en': {
     htmlLang: 'en',
-    siteTitle: 'Collected Poems and Prose of Niu Xun · riverword.me',
+    siteTitle: 'Collected Poems and Prose of Xun Niu (牛训) · riverword.me',
     siteDesc: 'Seven volumes, ninety-four pieces written between 2020 and 2026. Original texts with literary annotations and critical commentary.',
     brandName: 'Niu Xun',
     sealText: '訓牛',
