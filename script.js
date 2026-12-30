@@ -337,8 +337,6 @@
       b.classList.toggle('active', b.dataset.lang === state.lang);
     });
 
-    const sealEl = document.querySelector('.brand .seal');
-    if (sealEl) sealEl.textContent = tr.sealText;
     const brandName = document.querySelector('.brand-name');
     if (brandName) brandName.textContent = tr.brandName;
 
@@ -377,8 +375,6 @@
       btn.querySelector('small').textContent = st.sub;
     });
 
-    const slipSeal = document.querySelector('.slip-seal');
-    if (slipSeal) slipSeal.textContent = tr.sealText;
     $('coverSlip').title = tr.slipTitle;
     $('slipRefreshBtn').textContent = tr.slipRefresh;
 
@@ -407,8 +403,6 @@
     if (appTag) appTag.textContent = tr.appendixBadge;
     const introTag = document.querySelector('.intro-tag');
     if (introTag) introTag.textContent = tr.introTag;
-    const colSeal = document.querySelector('.colophon-seal');
-    if (colSeal) colSeal.textContent = tr.sealText;
     const ad = document.querySelector('.annot-divider span');
     if (ad) ad.textContent = tr.annotDivider;
     const tt = document.querySelector('#transBlock .block-title');
